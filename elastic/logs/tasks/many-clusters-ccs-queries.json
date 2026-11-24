@@ -16,7 +16,7 @@
           "detailed-results": true,
           "task-offset": {{ loop.index }},
           "request-params": {{ p_query_request_params | tojson(indent=2) }},
-          "clear-blob-cache": {{ p_clear_blob_cache | tojson }}
+          "blob-cache-reroute": {{ p_reroute_blob_cache | tojson }}
         },
         "think-time-interval": {{ p_user_think_time }},
         "workflow-interval": {{ p_user_workflow_time }},
@@ -39,7 +39,7 @@
                   ,{{ key | tojson }} : {{ value | tojson }}
               {% endfor %}
           },
-          "clear-blob-cache": {{ p_clear_blob_cache | tojson }}
+          "blob-cache-reroute": {{ p_reroute_blob_cache | tojson }}
         },
         "think-time-interval": {{ p_user_think_time }},
         "workflow-interval": {{ p_user_workflow_time }},

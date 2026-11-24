@@ -65,6 +65,7 @@ class WorkflowSelectorParamSource:
             "detailed-results", track.selected_challenge_or_default.parameters.get("detailed-results", False)
         )
         self._clear_blob_cache = params.get("clear-blob-cache", False)
+        self._reroute_blob_cache = params.get("blob-cache-reroute", False)
         self._workflow_target = params.get(
             "workflow-target",
             track.selected_challenge_or_default.parameters.get("workflow-target"),
@@ -99,6 +100,8 @@ class WorkflowSelectorParamSource:
                     self.set_detailed_results(action)
                 if self._clear_blob_cache:
                     self.set_clear_blob_cache(action)
+                if self._reroute_blob_cache:
+                    self.set_search_flag(action, "blob-cache-reroute")
                 if self._workflow_target:
                     # override captured query targets with enabled integrations
                     self.set_target_index(action)
@@ -193,15 +196,18 @@ class WorkflowSelectorParamSource:
                 self.set_detailed_results(value)
 
     def set_clear_blob_cache(self, action):
+        self.set_search_flag(action, "clear-blob-cache")
+
+    def set_search_flag(self, action, flag):
         if isinstance(action, dict):
             if "operation-type" in action and action["operation-type"] == "search":
-                action["clear-blob-cache"] = True
+                action[flag] = True
             else:
                 for _, value in action.items():
-                    self.set_clear_blob_cache(value)
+                    self.set_search_flag(value, flag)
         elif isinstance(action, list):
             for value in action:
-                self.set_clear_blob_cache(value)
+                self.set_search_flag(value, flag)
 
     def set_request_cache(self, action):
         if isinstance(action, dict):

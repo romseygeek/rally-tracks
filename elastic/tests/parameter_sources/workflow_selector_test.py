@@ -656,6 +656,24 @@ async def test_clear_blob_cache_not_set_by_default():
 
 
 @pytest.mark.asyncio
+async def test_blob_cache_reroute():
+    param_source = WorkflowSelectorParamSource(
+        track=StaticTrack(parameters={}),
+        params={
+            "workflow": "a",
+            "workflows-folder": "tests/parameter_sources/resources/workflows",
+            "task-offset": 0,
+            "blob-cache-reroute": True,
+        },
+    )
+    for i in range(5):
+        assert param_source.workflows[i][1]["requests"][0]["stream"][0]["blob-cache-reroute"] is True
+        assert param_source.workflows[i][1]["requests"][1]["stream"][0]["blob-cache-reroute"] is True
+        assert param_source.workflows[i][1]["requests"][2]["blob-cache-reroute"] is True
+        assert "clear-blob-cache" not in param_source.workflows[i][1]["requests"][2]
+
+
+@pytest.mark.asyncio
 async def test_request_cache():
     param_source = WorkflowSelectorParamSource(
         track=StaticTrack(parameters={"workflow-request-cache": True}),
