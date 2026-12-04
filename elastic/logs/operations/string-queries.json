@@ -2,6 +2,7 @@
   "name": "string-sorted-term",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-system.syslog-default",
   "request-params": {
     "track_total_hits": "true",
@@ -20,6 +21,7 @@
   "name": "string-sorted-terms-disjoint",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-system.syslog-default",
   "request-params": {
     "track_total_hits": "true",
@@ -43,6 +45,7 @@
   "name": "string-sorted-range",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-system.syslog-default",
   "request-params": {
     "track_total_hits": "true",
@@ -64,6 +67,7 @@
   "name": "string-sorted-wildcard",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-system.syslog-default",
   "request-params": {
     "track_total_hits": "true",
@@ -84,6 +88,7 @@
   "name": "string-dict-term",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-system.syslog-default",
   "request-params": {
     "track_total_hits": "true",
@@ -102,6 +107,7 @@
   "name": "string-dict-terms-contiguous",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-system.syslog-default",
   "request-params": {
     "track_total_hits": "true",
@@ -124,6 +130,7 @@
   "name": "string-dict-terms-disjoint",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-system.syslog-default",
   "request-params": {
     "track_total_hits": "true",
@@ -146,6 +153,7 @@
   "name": "string-dict-range",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-system.syslog-default",
   "request-params": {
     "track_total_hits": "true",
@@ -167,6 +175,7 @@
   "name": "string-plain-term",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-nginx.access-default",
   "request-params": {
     "track_total_hits": "true",
@@ -185,6 +194,7 @@
   "name": "string-plain-terms-disjoint",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-nginx.access-default",
   "request-params": {
     "track_total_hits": "true",
@@ -208,6 +218,7 @@
   "name": "string-plain-contains-long",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-postgresql.log-default",
   "request-params": {
     "track_total_hits": "true",
@@ -228,6 +239,7 @@
   "name": "string-unclustered-term",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-nginx.access-default",
   "request-params": {
     "track_total_hits": "true",

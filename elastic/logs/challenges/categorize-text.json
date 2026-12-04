@@ -53,6 +53,7 @@
         "name": "categorize_text_shard_size_{{ shard_size }}",
         "operation-type": "search",
         "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+        "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
         "index": "categorize-text-index-alias",
         "body": {
           "query": {
@@ -80,6 +81,7 @@
         "name": "categorize_text_sampler_shard_size_{{ shard_size }}",
         "operation-type": "search",
         "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+        "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
         "index": "categorize-text-index-alias",
         "body": {
           "query": {
@@ -114,6 +116,7 @@
         "name": "categorize_text_esql",
         "operation-type": "esql",
         "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+        "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
         "query": "FROM categorize-text-index-alias | STATS COUNT() BY CATEGORIZE(message)"
       },
       "clients": 8,

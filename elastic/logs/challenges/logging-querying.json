@@ -85,6 +85,28 @@
       {%- endif -%}{# non-serverless-index-statistics-marker-end #}
       ,
     {% endif %}
+    {% if p_blob_cache_manifest %}
+    {
+      "name": "flush-before-capturing-blob-cache-manifest",
+      "tags": ["index"],
+      "operation": {
+        "operation-type": "raw-request",
+        "method": "POST",
+        "path": "/_flush",
+        "request-params": {"expand_wildcards": "all"},
+        "include-in-reporting": false
+      }
+    },
+    {
+      "name": "capture-blob-cache-manifest",
+      "tags": ["index"],
+      "operation": {
+        "operation-type": "capture-blob-cache-manifest",
+        "manifest-name": {{ p_blob_cache_manifest | tojson }},
+        "include-in-reporting": false
+      }
+    },
+    {% endif %}
     {
       "operation": "discovery-search-request-size-100",
       "clients": 1,
@@ -256,7 +278,8 @@
                 "workflow": {{workflow | tojson }},
                 "task-offset": {{ loop.index }},
                 "request-params": {{ p_query_request_params | tojson(indent=2) }},
-                "clear-blob-cache": {{ p_clear_blob_cache | tojson }}
+                "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+                "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }}
               },
               "think-time-interval": {{ p_user_think_time }},
               "workflow-interval": {{ p_user_workflow_time }},

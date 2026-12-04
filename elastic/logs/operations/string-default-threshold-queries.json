@@ -2,6 +2,7 @@
   "name": "string-sorted-range-default-threshold",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-system.syslog-default",
   "request-params": {
     "request_cache": "false"
@@ -22,6 +23,7 @@
   "name": "string-dict-terms-disjoint-default-threshold",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-system.syslog-default",
   "request-params": {
     "request_cache": "false"
@@ -43,6 +45,7 @@
   "name": "string-plain-terms-disjoint-default-threshold",
   "operation-type": "search",
   "clear-blob-cache": {{ p_clear_blob_cache | tojson }},
+  "reinstate-blob-cache-manifest": {{ p_blob_cache_manifest | tojson }},
   "index": "logs-nginx.access-default",
   "request-params": {
     "request_cache": "false"
