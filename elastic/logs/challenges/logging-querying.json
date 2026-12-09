@@ -106,6 +106,42 @@
         "include-in-reporting": false
       }
     },
+    {% if p_doc_values_prefetch_budgets %}
+    {% for budget in p_doc_values_prefetch_budgets %}
+    {
+      "name": "set-doc-values-prefetch-budget-{{ budget }}",
+      "tags": ["prefetch-budget"],
+      "operation": {
+        "operation-type": "raw-request",
+        "method": "PUT",
+        "path": "/_cluster/settings",
+        "body": {"persistent": {"search.doc_values_prefetch.budget": {{ budget | tojson }}}},
+        "include-in-reporting": false
+      }
+    },
+    {% for size in [100, 500, 1000] %}
+    {
+      "name": "discovery-search-request-size-{{ size }}-budget-{{ budget }}",
+      "tags": ["prefetch-budget"],
+      "operation": "discovery-search-request-size-{{ size }}",
+      "clients": 1,
+      "warmup-iterations": 0,
+      "iterations": 100
+    },
+    {% endfor %}
+    {% endfor %}
+    {
+      "name": "reset-doc-values-prefetch-budget",
+      "tags": ["prefetch-budget"],
+      "operation": {
+        "operation-type": "raw-request",
+        "method": "PUT",
+        "path": "/_cluster/settings",
+        "body": {"persistent": {"search.doc_values_prefetch.budget": null}},
+        "include-in-reporting": false
+      }
+    },
+    {% endif %}
     {% endif %}
     {
       "operation": "discovery-search-request-size-100",
